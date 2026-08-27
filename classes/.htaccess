@@ -1,0 +1,10 @@
+# Deny direct access to PHP class files
+# These should only be included by other PHP files, never accessed directly
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

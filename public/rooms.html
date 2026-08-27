@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms - Hotel Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="ri-hotel-line" style="font-size: 2rem; color: var(--accent);"></i>
+                <h2>Hotel<span>Luxe</span></h2>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="ri-dashboard-line"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="hotels.html" class="nav-link">
+                            <i class="ri-building-4-line"></i>
+                            Hotels
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="rooms.html" class="nav-link active">
+                            <i class="ri-door-line"></i>
+                            Rooms
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="bookings.html" class="nav-link">
+                            <i class="ri-calendar-check-line"></i>
+                            Bookings
+                        </a>
+                    </li>
+
+                    <li class="nav-section-title">Analytics</li>
+                    <li class="nav-item">
+                        <a href="reports.html" class="nav-link">
+                            <i class="ri-bar-chart-line"></i>
+                            Reports
+                        </a>
+                    </li>
+
+                    <li class="nav-section-title">Account</li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="logout()">
+                            <i class="ri-logout-box-line"></i>
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1>Rooms</h1>
+                    <p>Manage hotel rooms and availability</p>
+                </div>
+                <div class="header-right">
+                    <select id="filterHotel" class="form-control" style="width: 200px;" onchange="loadRooms()">
+                        <option value="">All Hotels</option>
+                    </select>
+                    <select id="filterStatus" class="form-control" style="width: 150px;" onchange="loadRooms()">
+                        <option value="">All Status</option>
+                        <option value="available">Available</option>
+                        <option value="occupied">Occupied</option>
+                        <option value="maintenance">Maintenance</option>
+                    </select>
+                    <button class="btn btn-accent" onclick="openAddRoomModal()" data-roles="admin,manager">
+                        <i class="ri-add-line"></i> Add Room
+                    </button>
+                </div>
+            </header>
+
+            <!-- Rooms Table -->
+            <div class="card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hotel</th>
+                                <th>Room Number</th>
+                                <th>Type</th>
+                                <th>Floor</th>
+                                <th>Price/Night</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roomsTable">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 2rem;">
+                                    <i class="ri-loader-4-line" style="animation: spin 1s linear infinite; font-size: 1.5rem;"></i>
+                                    <p>Loading rooms...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Room Modal -->
+    <div class="modal-overlay" id="roomModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="roomModalTitle">Edit Room</h3>
+                <button class="modal-close" onclick="closeModal('roomModal')">&times;</button>
+            </div>
+            <form id="roomForm" onsubmit="handleRoomFormSubmit(event)">
+                <div class="modal-body">
+                    <input type="hidden" id="roomId">
+                    <div class="form-group">
+                        <label for="roomHotelId">Hotel</label>
+                        <select id="roomHotelId" class="form-control" required>
+                            <option value="">Select Hotel</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomTypeId">Room Type</label>
+                        <select id="roomTypeId" class="form-control" required>
+                            <option value="">Select Room Type</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="roomNumber">Room Number</label>
+                            <input type="text" id="roomNumber" class="form-control" required placeholder="e.g., 101">
+                        </div>
+                        <div class="form-group">
+                            <label for="roomFloor">Floor</label>
+                            <input type="number" id="roomFloor" class="form-control" required min="1" value="1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomStatus">Status</label>
+                        <select id="roomStatus" class="form-control" required>
+                            <option value="available">Available</option>
+                            <option value="occupied">Occupied</option>
+                            <option value="maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('roomModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Room</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Load hotels for filter and modal
+            const result = await apiRequest('/hotels.php');
+            if (result && result.success) {
+                const filterSelect = document.getElementById('filterHotel');
+                const modalSelect = document.getElementById('roomHotelId');
+                
+                result.data.hotels.forEach(hotel => {
+                    // Add to filter dropdown
+                    const option1 = document.createElement('option');
+                    option1.value = hotel.id;
+                    option1.textContent = hotel.name;
+                    filterSelect.appendChild(option1);
+                    
+                    // Add to modal dropdown
+                    const option2 = document.createElement('option');
+                    option2.value = hotel.id;
+                    option2.textContent = hotel.name;
+                    modalSelect.appendChild(option2);
+                });
+            }
+            
+            // Load room types when hotel is selected in modal
+            document.getElementById('roomHotelId').addEventListener('change', async function() {
+                const hotelId = this.value;
+                const roomTypeSelect = document.getElementById('roomTypeId');
+                roomTypeSelect.innerHTML = '<option value="">Select Room Type</option>';
+                
+                if (hotelId) {
+                    const roomTypes = await loadRoomTypes(hotelId);
+                    roomTypes.forEach(rt => {
+                        const option = document.createElement('option');
+                        option.value = rt.id;
+                        option.textContent = `${rt.name} - $${rt.base_price}/night`;
+                        roomTypeSelect.appendChild(option);
+                    });
+                }
+            });
+            
+            loadRooms();
+        });
+    </script>
+</body>
+</html>

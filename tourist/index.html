@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotelLuxe - Book Your Perfect Stay</title>
+    <meta name="description" content="Discover and book luxury hotels worldwide. Experience premium hospitality with HotelLuxe.">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/tourist.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Hotel<span>Luxe</span></a>
+            
+            <ul class="nav-links">
+                <li><a href="#hotels" class="active">Hotels</a></li>
+                <li><a href="#services">Tours</a></li>
+                <li><a href="#services">Restaurants</a></li>
+                <li><a href="#services">Taxis</a></li>
+            </ul>
+
+            <div class="nav-auth" id="authSection">
+                <button class="btn btn-outline" onclick="openModal('loginModal')">Sign In</button>
+                <button class="btn btn-accent" onclick="openModal('registerModal')">Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover Your <span>Perfect Stay</span></h1>
+            <p>Experience luxury and comfort at world-class hotels. Book your dream vacation today.</p>
+        </div>
+    </section>
+
+    <!-- Search Box -->
+    <div class="search-box">
+        <div class="search-field">
+            <label>Destination</label>
+            <input type="text" id="searchDestination" placeholder="Where are you going?">
+        </div>
+        <div class="search-field">
+            <label>Check In</label>
+            <input type="date" id="searchCheckIn">
+        </div>
+        <div class="search-field">
+            <label>Check Out</label>
+            <input type="date" id="searchCheckOut">
+        </div>
+        <div class="search-field">
+            <label>Guests</label>
+            <select id="searchGuests">
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3 Guests</option>
+                <option>4+ Guests</option>
+            </select>
+        </div>
+        <button class="btn btn-accent btn-lg" onclick="loadHotels(document.getElementById('searchDestination').value)">
+            <i class="ri-search-line"></i> Search
+        </button>
+    </div>
+
+    <!-- Hotels Section -->
+    <section class="section" id="hotels">
+        <div class="section-header">
+            <h2>Featured Hotels</h2>
+            <p>Handpicked luxury accommodations around the world</p>
+        </div>
+        
+        <div class="cards-grid" id="hotelsContainer">
+            <div class="loading"><div class="spinner"></div></div>
+        </div>
+    </section>
+
+    <!-- External Services Section -->
+    <section class="section" id="services">
+        <div class="section-header">
+            <h2>Complete Your Trip</h2>
+            <p>Tours, Restaurants, and Transportation services from our partners</p>
+        </div>
+
+        <!-- Service Provider Info -->
+        <div class="provider-info" style="max-width: 900px; margin: 0 auto 2rem;">
+            <h4>Service Providers</h4>
+            <p>
+                <strong>Tours:</strong> Group 1, Group 5, Group 9 |
+                <strong>Restaurants:</strong> Group 3, Group 7 |
+                <strong>Taxis:</strong> Group 4, Group 8
+            </p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="tours" onclick="switchTab('tours')">
+                <i class="ri-compass-line"></i> Tours
+            </button>
+            <button class="tab-btn" data-tab="restaurants" onclick="switchTab('restaurants')">
+                <i class="ri-restaurant-line"></i> Restaurants
+            </button>
+            <button class="tab-btn" data-tab="taxis" onclick="switchTab('taxis')">
+                <i class="ri-taxi-line"></i> Taxis
+            </button>
+        </div>
+
+        <!-- Tours Tab -->
+        <div class="tab-content active" id="tours">
+            <div class="cards-grid" id="toursContainer">
+                <div class="loading"><div class="spinner"></div></div>
+            </div>
+        </div>
+
+        <!-- Restaurants Tab -->
+        <div class="tab-content" id="restaurants">
+            <div class="cards-grid" id="restaurantsContainer">
+                <div class="loading"><div class="spinner"></div></div>
+            </div>
+        </div>
+
+        <!-- Taxis Tab -->
+        <div class="tab-content" id="taxis">
+            <div class="cards-grid" id="taxisContainer">
+                <div class="loading"><div class="spinner"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Hotel<span>Luxe</span></h3>
+                <p>Your gateway to luxury travel. Experience world-class hospitality at handpicked hotels worldwide.</p>
+                <p style="margin-top: 1rem;"><strong>Tourism Management System - Group 6</strong></p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#hotels">Hotels</a></li>
+                    <li><a href="#services">Tours</a></li>
+                    <li><a href="#services">Restaurants</a></li>
+                    <li><a href="#services">Taxis</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Service Providers</h4>
+                <ul>
+                    <li><a href="#">Tours: Groups 1, 5, 9</a></li>
+                    <li><a href="#">Restaurants: Groups 3, 7</a></li>
+                    <li><a href="#">Hotels: Groups 2, 6</a></li>
+                    <li><a href="#">Taxis: Groups 4, 8</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">support@hotelluxe.com</a></li>
+                    <li><a href="#">+1 555 123 4567</a></li>
+                    <li><a href="../public/login.html">Admin Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 HotelLuxe - Tourism Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Sign In</h3>
+                <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form onsubmit="event.preventDefault(); login(document.getElementById('loginEmail').value, document.getElementById('loginPassword').value);">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="loginEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('loginModal')">Cancel</button>
+                    <button type="submit" class="btn btn-accent">Sign In</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Account</h3>
+                <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <form onsubmit="event.preventDefault(); register({
+                email: document.getElementById('regEmail').value,
+                password: document.getElementById('regPassword').value,
+                first_name: document.getElementById('regFirstName').value,
+                last_name: document.getElementById('regLastName').value,
+                phone: document.getElementById('regPhone').value
+            });">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" id="regFirstName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" id="regLastName" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="regEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" id="regPhone" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="regPassword" class="form-control" required minlength="6">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('registerModal')">Cancel</button>
+                    <button type="submit" class="btn btn-accent">Create Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Book Your Stay</h3>
+                <button class="modal-close" onclick="closeModal('bookingModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="bookingHotelId">
+                <h4 id="bookingHotelName" style="margin-bottom: 1rem; color: var(--primary);"></h4>
+                
+                <div class="form-group">
+                    <label class="form-label">Room Type</label>
+                    <select id="bookingRoomType" class="form-control" required></select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Check In</label>
+                        <input type="date" id="bookingCheckIn" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Check Out</label>
+                        <input type="date" id="bookingCheckOut" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Number of Guests</label>
+                    <select id="bookingGuests" class="form-control">
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeModal('bookingModal')">Cancel</button>
+                <button type="button" class="btn btn-accent" onclick="submitBooking()">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tour Booking Modal -->
+    <div class="modal-overlay" id="tourBookingModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="ri-compass-line"></i> Book Tour</h3>
+                <button class="modal-close" onclick="closeModal('tourBookingModal')">&times;</button>
+            </div>
+            <form onsubmit="event.preventDefault(); submitTourBooking();">
+                <div class="modal-body">
+                    <input type="hidden" id="tourBookingId">
+                    <h4 id="tourBookingName" style="margin-bottom: 1rem; color: var(--primary);"></h4>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Tour Date</label>
+                        <input type="date" id="tourBookingDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Number of Participants</label>
+                        <select id="tourBookingParticipants" class="form-control">
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5">5+ People</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('tourBookingModal')">Cancel</button>
+                    <button type="submit" class="btn btn-accent">Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Restaurant Booking Modal -->
+    <div class="modal-overlay" id="restaurantBookingModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="ri-restaurant-line"></i> Reserve Table</h3>
+                <button class="modal-close" onclick="closeModal('restaurantBookingModal')">&times;</button>
+            </div>
+            <form onsubmit="event.preventDefault(); submitRestaurantBooking();">
+                <div class="modal-body">
+                    <input type="hidden" id="restaurantBookingId">
+                    <h4 id="restaurantBookingName" style="margin-bottom: 1rem; color: var(--primary);"></h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Reservation Date</label>
+                            <input type="date" id="restaurantBookingDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Time</label>
+                            <input type="time" id="restaurantBookingTime" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Number of Guests</label>
+                        <select id="restaurantBookingGuests" class="form-control">
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6">6+ Guests</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('restaurantBookingModal')">Cancel</button>
+                    <button type="submit" class="btn btn-accent">Confirm Reservation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Taxi Booking Modal -->
+    <div class="modal-overlay" id="taxiBookingModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="ri-taxi-line"></i> Book Taxi</h3>
+                <button class="modal-close" onclick="closeModal('taxiBookingModal')">&times;</button>
+            </div>
+            <form onsubmit="event.preventDefault(); submitTaxiBooking();">
+                <div class="modal-body">
+                    <input type="hidden" id="taxiBookingId">
+                    <h4 id="taxiBookingName" style="margin-bottom: 1rem; color: var(--primary);"></h4>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Pickup Location</label>
+                        <input type="text" id="taxiBookingPickup" class="form-control" placeholder="Enter pickup address" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Dropoff Location</label>
+                        <input type="text" id="taxiBookingDropoff" class="form-control" placeholder="Enter destination address" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Pickup Date</label>
+                            <input type="date" id="taxiBookingDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pickup Time</label>
+                            <input type="time" id="taxiBookingTime" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('taxiBookingModal')">Cancel</button>
+                    <button type="submit" class="btn btn-accent">Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/tourist.js"></script>
+    <script>
+        // Load tours on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTours();
+        });
+    </script>
+</body>
+</html>

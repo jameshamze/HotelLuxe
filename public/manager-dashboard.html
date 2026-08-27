@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard - Hotel Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .manager-header {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .manager-header h2 { color: var(--white); margin-bottom: 0.5rem; }
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        .action-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all var(--transition);
+            flex: 1;
+        }
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .action-card i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        .pending-booking {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="ri-hotel-line" style="font-size: 2rem; color: var(--accent);"></i>
+                <h2>Hotel<span>Luxe</span></h2>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="manager-dashboard.html" class="nav-link active">
+                            <i class="ri-dashboard-line"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="hotels.html" class="nav-link">
+                            <i class="ri-building-4-line"></i>
+                            Manage Hotels
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="rooms.html" class="nav-link">
+                            <i class="ri-door-line"></i>
+                            Manage Rooms
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="bookings.html" class="nav-link">
+                            <i class="ri-calendar-check-line"></i>
+                            Bookings
+                        </a>
+                    </li>
+
+                    <li class="nav-section-title">Quick Links</li>
+                    <li class="nav-item">
+                        <a href="../tourist/index.html" class="nav-link" target="_blank">
+                            <i class="ri-external-link-line"></i>
+                            Tourist Portal
+                        </a>
+                    </li>
+
+                    <li class="nav-section-title">Account</li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="logout()">
+                            <i class="ri-logout-box-line"></i>
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Manager Header -->
+            <div class="manager-header">
+                <div>
+                    <h2>Hotel Manager Portal</h2>
+                    <p>Welcome back, <span id="managerName">Manager</span>! Manage your hotels and bookings.</p>
+                </div>
+                <div class="quick-actions">
+                    <a href="hotels.html" class="btn btn-primary">
+                        <i class="ri-add-line"></i> Add Hotel
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon hotels">
+                        <i class="ri-building-4-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalHotels">0</h3>
+                        <p>Total Hotels</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon rooms">
+                        <i class="ri-door-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalRooms">0</h3>
+                        <p>Total Rooms</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon bookings">
+                        <i class="ri-calendar-check-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="pendingBookings">0</h3>
+                        <p>Pending Bookings</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon revenue">
+                        <i class="ri-money-dollar-circle-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalRevenue">$0</h3>
+                        <p>This Month Revenue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <h3 style="margin-bottom: 1rem; color: var(--primary);">Quick Actions</h3>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem;">
+                <div class="action-card" onclick="window.location.href='hotels.html'">
+                    <i class="ri-building-4-line"></i>
+                    <h4>Manage Hotels</h4>
+                </div>
+                <div class="action-card" onclick="window.location.href='rooms.html'">
+                    <i class="ri-door-line"></i>
+                    <h4>Manage Rooms</h4>
+                </div>
+                <div class="action-card" onclick="window.location.href='bookings.html'">
+                    <i class="ri-calendar-check-line"></i>
+                    <h4>View Bookings</h4>
+                </div>
+                <div class="action-card" onclick="window.open('../tourist/index.html', '_blank')">
+                    <i class="ri-eye-line"></i>
+                    <h4>View Portal</h4>
+                </div>
+            </div>
+
+            <!-- Pending Bookings -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-header">
+                    <h3 class="card-title">⏳ Pending Bookings - Action Required</h3>
+                    <a href="bookings.html" class="btn btn-outline btn-sm">View All</a>
+                </div>
+                <div id="pendingBookingsContainer">
+                    <p style="text-align: center; color: var(--gray); padding: 2rem;">Loading...</p>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Recent Bookings</h3>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hotel</th>
+                                <th>Guest</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Status</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentBookingsTable">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 2rem;">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = getUser();
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Verify manager role
+            if (user.role !== 'manager') {
+                redirectToDashboard(user.role);
+                return;
+            }
+
+            document.getElementById('managerName').textContent = user.first_name || 'Manager';
+            loadManagerStats();
+            loadPendingBookings();
+            loadRecentBookings();
+        });
+
+        async function loadManagerStats() {
+            const result = await apiRequest('/reports.php?type=dashboard');
+            
+            if (result && result.success) {
+                const stats = result.data;
+                document.getElementById('totalHotels').textContent = stats.hotels?.total || 0;
+                document.getElementById('totalRooms').textContent = stats.rooms?.total || 0;
+                document.getElementById('totalRevenue').textContent = formatCurrency(stats.bookings?.revenue || 0);
+            }
+
+            // Get pending count
+            const bookings = await apiRequest('/bookings.php?status=pending');
+            if (bookings && bookings.success) {
+                document.getElementById('pendingBookings').textContent = bookings.data.bookings?.length || 0;
+            }
+        }
+
+        async function loadPendingBookings() {
+            const result = await apiRequest('/bookings.php?status=pending');
+            const container = document.getElementById('pendingBookingsContainer');
+            
+            if (result && result.success && result.data.bookings.length > 0) {
+                container.innerHTML = result.data.bookings.slice(0, 5).map(booking => `
+                    <div class="pending-booking">
+                        <div>
+                            <strong>${booking.hotel_name}</strong> - Room ${booking.room_number}
+                            <br><span style="color: var(--gray); font-size: 0.875rem;">
+                                ${booking.first_name} ${booking.last_name} | ${formatDate(booking.check_in)} - ${formatDate(booking.check_out)}
+                            </span>
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-success" onclick="confirmBooking(${booking.id})">
+                                <i class="ri-check-line"></i> Confirm
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="cancelBooking(${booking.id})">
+                                <i class="ri-close-line"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<p style="text-align: center; color: var(--success); padding: 1rem;">✓ No pending bookings!</p>';
+            }
+        }
+
+        async function confirmBooking(id) {
+            await updateBookingStatus(id, 'confirmed');
+            loadPendingBookings();
+            loadManagerStats();
+        }
+
+        async function cancelBooking(id) {
+            if (confirm('Are you sure you want to reject this booking?')) {
+                await updateBookingStatus(id, 'cancelled');
+                loadPendingBookings();
+                loadManagerStats();
+            }
+        }
+
+        function redirectToDashboard(role) {
+            switch(role) {
+                case 'admin': window.location.href = 'index.html'; break;
+                case 'customer': window.location.href = 'customer-dashboard.html'; break;
+                case 'tour_guide': window.location.href = 'guide-dashboard.html'; break;
+                default: window.location.href = 'manager-dashboard.html';
+            }
+        }
+    </script>
+</body>
+</html>

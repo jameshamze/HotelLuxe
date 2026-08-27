@@ -1,0 +1,43 @@
+# =============================================================================
+# API Directory .htaccess
+# Tourism Management System - Hotel Management (Group 6)
+# Handles CORS and API-specific configurations
+# =============================================================================
+
+# Enable CORS for all API endpoints
+<IfModule mod_headers.c>
+    # Allow access from any origin (change * to specific domain in production if needed)
+    Header always set Access-Control-Allow-Origin "*"
+    
+    # Allow specific HTTP methods
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    
+    # Allow specific headers (including our X-Auth-Token fallback)
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Auth-Token, X-Requested-With"
+    
+    # Allow credentials
+    Header always set Access-Control-Allow-Credentials "true"
+    
+    # Cache preflight responses for 1 hour
+    Header always set Access-Control-Max-Age "3600"
+</IfModule>
+
+# Handle OPTIONS requests (CORS preflight)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Respond to CORS preflight OPTIONS requests
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^(.*)$ $1 [R=200,L]
+</IfModule>
+
+# Ensure PHP files are processed
+<FilesMatch "\.php$">
+    SetHandler application/x-httpd-php
+</FilesMatch>
+
+# Set proper content type for JSON responses
+AddType application/json .json
+
+# Pass Authorization header to PHP
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1

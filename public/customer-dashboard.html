@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - Hotel Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .booking-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .booking-card img {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: var(--radius);
+        }
+        .booking-info { flex: 1; }
+        .booking-info h4 { color: var(--primary); margin-bottom: 0.5rem; }
+        .booking-dates { color: var(--gray); font-size: 0.875rem; }
+        .booking-status { text-align: right; }
+        .quick-book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .service-link-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            transition: transform var(--transition);
+            cursor: pointer;
+        }
+        .service-link-card:hover {
+            transform: translateY(-4px);
+        }
+        .service-link-card i { font-size: 2.5rem; margin-bottom: 1rem; }
+        .service-link-card h3 { color: var(--white); margin-bottom: 0.5rem; }
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+        }
+        .welcome-banner h2 { color: var(--white); }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="ri-hotel-line" style="font-size: 2rem; color: var(--accent);"></i>
+                <h2>Hotel<span>Luxe</span></h2>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="customer-dashboard.html" class="nav-link active">
+                            <i class="ri-home-line"></i>
+                            My Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="my-bookings.html" class="nav-link">
+                            <i class="ri-calendar-check-line"></i>
+                            My Bookings
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../tourist/index.html" class="nav-link">
+                            <i class="ri-search-line"></i>
+                            Browse Hotels
+                        </a>
+                    </li>
+
+                    <li class="nav-section-title">Services</li>
+                    <li class="nav-item">
+                        <a href="../tourist/index.html#services" class="nav-link">
+                            <i class="ri-compass-line"></i>
+                            Tours
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../tourist/index.html#services" class="nav-link">
+                            <i class="ri-restaurant-line"></i>
+                            Restaurants
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../tourist/index.html#services" class="nav-link">
+                            <i class="ri-taxi-line"></i>
+                            Taxis
+                        </a>
+                    </li>
+
+                    <li class="nav-section-title">Account</li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="logout()">
+                            <i class="ri-logout-box-line"></i>
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <h2>Welcome back, <span id="customerName">Guest</span>! 👋</h2>
+                <p>Ready to plan your next adventure? Browse hotels or check your bookings.</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bookings">
+                        <i class="ri-calendar-check-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalMyBookings">0</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon hotels">
+                        <i class="ri-calendar-event-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="upcomingStays">0</h3>
+                        <p>Upcoming Stays</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon rooms">
+                        <i class="ri-check-double-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="completedStays">0</h3>
+                        <p>Completed Stays</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Recent Bookings -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-header">
+                    <h3 class="card-title">My Recent Bookings</h3>
+                    <a href="my-bookings.html" class="btn btn-outline btn-sm">View All</a>
+                </div>
+                <div id="recentBookingsContainer">
+                    <p style="text-align: center; color: var(--gray); padding: 2rem;">Loading your bookings...</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <h3 style="margin-bottom: 1rem; color: var(--primary);">Explore Services</h3>
+            <div class="quick-book-grid">
+                <div class="service-link-card" onclick="window.location.href='../tourist/index.html'">
+                    <i class="ri-building-4-line"></i>
+                    <h3>Browse Hotels</h3>
+                    <p>Find your perfect stay</p>
+                </div>
+                <div class="service-link-card" onclick="window.location.href='../tourist/index.html#services'">
+                    <i class="ri-compass-line"></i>
+                    <h3>Book a Tour</h3>
+                    <p>Explore amazing destinations</p>
+                </div>
+                <div class="service-link-card" onclick="window.location.href='../tourist/index.html#services'">
+                    <i class="ri-restaurant-line"></i>
+                    <h3>Find Restaurants</h3>
+                    <p>Discover local cuisine</p>
+                </div>
+                <div class="service-link-card" onclick="window.location.href='../tourist/index.html#services'">
+                    <i class="ri-taxi-line"></i>
+                    <h3>Book a Taxi</h3>
+                    <p>Get around easily</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = getUser();
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Verify customer role
+            if (user.role !== 'customer') {
+                redirectToDashboard(user.role);
+                return;
+            }
+
+            document.getElementById('customerName').textContent = user.first_name || 'Guest';
+            loadMyBookings();
+        });
+
+        async function loadMyBookings() {
+            const user = getUser();
+            const result = await apiRequest(`/bookings.php?user_id=${user.id}`);
+            
+            if (result && result.success) {
+                const bookings = result.data.bookings || [];
+                
+                // Update stats
+                document.getElementById('totalMyBookings').textContent = bookings.length;
+                document.getElementById('upcomingStays').textContent = bookings.filter(b => 
+                    b.status === 'confirmed' || b.status === 'pending'
+                ).length;
+                document.getElementById('completedStays').textContent = bookings.filter(b => 
+                    b.status === 'completed'
+                ).length;
+
+                // Display recent bookings
+                const container = document.getElementById('recentBookingsContainer');
+                if (bookings.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align: center; padding: 2rem;">
+                            <i class="ri-calendar-line" style="font-size: 3rem; color: var(--light-gray);"></i>
+                            <h4 style="color: var(--gray); margin-top: 1rem;">No bookings yet</h4>
+                            <p style="color: var(--gray);">Start exploring hotels and book your first stay!</p>
+                            <a href="../tourist/index.html" class="btn btn-accent" style="margin-top: 1rem;">Browse Hotels</a>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = bookings.slice(0, 3).map(booking => `
+                        <div class="booking-card">
+                            <img src="${booking.hotel_image || 'https://via.placeholder.com/120x80?text=Hotel'}" alt="${booking.hotel_name}">
+                            <div class="booking-info">
+                                <h4>${booking.hotel_name}</h4>
+                                <p class="booking-dates">
+                                    <i class="ri-calendar-line"></i> 
+                                    ${formatDate(booking.check_in)} - ${formatDate(booking.check_out)}
+                                </p>
+                                <p style="font-size: 0.875rem; color: var(--gray);">Room ${booking.room_number}</p>
+                            </div>
+                            <div class="booking-status">
+                                <span class="badge badge-${getStatusClass(booking.status)}">${booking.status}</span>
+                                <p style="font-size: 1.25rem; font-weight: 700; color: var(--accent); margin-top: 0.5rem;">
+                                    ${formatCurrency(booking.total_price)}
+                                </p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function redirectToDashboard(role) {
+            switch(role) {
+                case 'admin': window.location.href = 'index.html'; break;
+                case 'manager': window.location.href = 'manager-dashboard.html'; break;
+                case 'tour_guide': window.location.href = 'guide-dashboard.html'; break;
+                default: window.location.href = 'customer-dashboard.html';
+            }
+        }
+    </script>
+</body>
+</html>
